@@ -1568,6 +1568,59 @@ h1, h2, h3, h4, h5, .lead, .brand span, .rn-list a, .cover b, .lb figcaption, .t
 .hv-feat{width:min(94vw,1100px)!important}
 .hv-big{font-size:clamp(2.4rem,min(7.2vw,11.5vh),6.5rem)!important;text-wrap:balance}
 .hv-btn{margin-top:clamp(1rem,3.5vh,2rem)!important}
+
+/* ===== v11 : accueil, pastille, vague, alignements ===== */
+/* Menu d'accueil : plus grand et plus facile à toucher */
+@media (max-width:1500px){.hv-menu a{font-size:clamp(.9rem,1.1vw,1.05rem)!important;padding:.45rem clamp(.7rem,1.2vw,1.1rem)!important}}
+@media (min-width:1501px){.hv-menu a{font-size:clamp(.85rem,.95vw,1.02rem)!important;padding:.4rem clamp(.8rem,1.1vw,1.2rem)!important}}
+@media (max-width:640px){
+  .hv-menu ul{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:center;row-gap:.1rem;max-width:96vw;flex-wrap:nowrap!important}
+  .hv-menu li{display:flex}
+  .hv-menu li + li{border-left:0}
+  .hv-menu li:nth-child(even){border-left:1.5px solid rgba(255,240,216,.55)}
+  .hv-menu a{width:100%;justify-content:center;min-height:2.8rem;font-size:.95rem!important;letter-spacing:.06em;padding:.5rem .8rem!important;white-space:nowrap}
+}
+/* Titre d'accueil : léger contour + petit flou derrière l'écriture */
+.hv-feat::before{content:"";position:absolute;z-index:-1;left:-3%;right:-3%;top:-.4rem;bottom:-.6rem;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(36,14,6,.5) 0%,rgba(36,14,6,.3) 45%,rgba(36,14,6,0) 72%);filter:blur(16px)}
+.hv-big{text-shadow:0 0 3px rgba(48,20,8,.6),0 2px 14px rgba(48,20,8,.55),0 3px 34px rgba(48,20,8,.5)!important}
+.hv-kicker,.hv-by{text-shadow:0 0 3px rgba(48,20,8,.55),0 1px 14px rgba(48,20,8,.6)!important}
+/* Barre du haut : onglets plus faciles à toucher + pastille de position */
+.top nav{position:relative}
+.top nav a{position:relative;padding-block:.5rem .9rem!important}
+.top nav a[aria-current="true"]{color:var(--m-bur,#c4572a)!important}
+.nav-dot{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--m-bur,#c4572a);box-shadow:0 0 0 3px rgba(196,87,42,.2);opacity:0;pointer-events:none;transform:translate(var(--x,0),var(--y,0));transition:transform .5s cubic-bezier(.6,.05,.2,1),opacity .3s}
+.nav-dot.on{opacity:1}
+@media (max-width:640px){.top nav a{font-size:1rem!important;padding-inline:.35rem!important}.top nav{gap:0 .6rem!important;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.nav-dot{transition:opacity .3s}}
+/* Home Studio Live : les pastilles bougent en vague au clic */
+.chips li{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .25s ease}
+.chips li:hover{transform:translateY(-2px)}
+.chips li:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.chips .w{display:inline-block;white-space:nowrap}
+.chips .ch{display:inline-block}
+.chips li.wave .ch{animation:chWave .95s cubic-bezier(.3,.7,.4,1) both;animation-delay:calc(var(--i)*48ms)}
+.chips li.wave{animation:chPulse .95s ease}
+.chips li.ripple{animation:chRip .8s ease both;animation-delay:var(--d,0ms)}
+@keyframes chWave{0%,100%{transform:translateY(0)}30%{transform:translateY(-.6em)}60%{transform:translateY(.22em)}}
+@keyframes chPulse{40%{transform:scale(1.07)}}
+@keyframes chRip{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}70%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.chips li.wave .ch,.chips li.wave,.chips li.ripple{animation:none}}
+/* À propos : titre un peu plus séparé de « L'association » */
+#apropos .eyebrow{margin-bottom:1.1rem}
+/* Contact et Suivez-nous : mêmes lignes, mêmes hauteurs */
+.foot-grid h2{margin-bottom:0}
+.contact-list,.follow{margin-top:1.2rem!important;border-top:1px solid rgba(241,231,214,.2)}
+.follow{gap:0!important}
+.contact-list li,.follow dl{box-sizing:border-box;min-height:7rem;padding-block:.95rem!important;align-content:center;align-items:center!important}
+.follow dl{grid-template-columns:8.2rem minmax(0,1fr)!important;gap:.3rem 1rem!important;border-bottom:1px solid rgba(241,231,214,.2)!important}
+.follow dt{white-space:nowrap}
+.follow dd a{justify-self:start;width:max-content}
+.follow dd{display:grid!important;grid-template-columns:repeat(3,6.6rem);gap:.4rem 0!important}
+@media (max-width:900px){
+  .contact-list li,.follow dl{min-height:0}
+  .follow dl{grid-template-columns:minmax(0,1fr)!important;gap:.55rem!important;padding-block:1rem!important}
+  .follow dd{grid-template-columns:repeat(3,minmax(0,1fr));max-width:24rem}
+}
 </style>
 
 <header class="top">
@@ -2032,4 +2085,92 @@ if(document.readyState==='complete')out();else window.addEventListener('load',ou
 var st={a:true,m:false};function up(){top.classList.toggle('bar-off',st.a||st.m)}
 if(a)new IntersectionObserver(function(e){st.a=e[0].isIntersecting;up()},{threshold:0.35}).observe(a);
 if(m)new IntersectionObserver(function(e){st.m=e[0].isIntersecting;up()},{threshold:0.25}).observe(m);up()})();
+</script>
+
+<script>
+(function(){
+  var SLUGS=['artistes','musique','apropos','home-studio-live','evenements','contact'];
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slugOf(h){var m=(h||'').replace(/^#/,'');return SLUGS.indexOf(m)>-1?m:null}
+  function goTo(slug,smooth){
+    if(!slug){window.scrollTo({top:0,behavior:(smooth&&!reduce)?'smooth':'instant'});return}
+    var el=document.getElementById(slug);if(el)el.scrollIntoView({behavior:(smooth&&!reduce)?'smooth':'instant',block:'start'});
+  }
+  /* 1. Adresses propres : /musique au lieu de /#musique */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    var s=slugOf(a.getAttribute('href'));if(!s)return;
+    a.setAttribute('href','/'+s);
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+      e.preventDefault();
+      try{history.pushState({s:s},'','/'+s)}catch(x){}
+      goTo(s,true);
+    });
+  });
+  window.addEventListener('popstate',function(){goTo(slugOf(location.pathname.replace(/^\//,'')),true)});
+  /* arrivée directe : /musique (via 404.html) ou ancien lien /#musique */
+  var q=new URLSearchParams(location.search).get('go'),first=slugOf(q)||slugOf(location.hash);
+  if(q!==null||location.hash){
+    try{history.replaceState(null,'',first?'/'+first:'/')}catch(x){}
+    if(first){var run=function(){setTimeout(function(){goTo(first,false)},60)};if(document.readyState==='complete')run();else window.addEventListener('load',run)}
+  }
+
+  /* 2. Pastille de position dans la barre du haut */
+  var nav=document.querySelector('.top nav');
+  if(nav){
+    var dot=document.createElement('span');dot.className='nav-dot';dot.setAttribute('aria-hidden','true');nav.appendChild(dot);
+    var links={};nav.querySelectorAll('a').forEach(function(a){var s=slugOf(a.getAttribute('href').replace(/^\//,''));if(s)links[s]=a});
+    var cur=null,ticking=false;
+    function place(){
+      var a=cur&&links[cur];
+      if(!a){dot.classList.remove('on');return}
+      dot.style.setProperty('--x',(a.offsetLeft+a.offsetWidth/2-4.5)+'px');
+      dot.style.setProperty('--y',(a.offsetTop+a.offsetHeight-12)+'px');
+      dot.classList.add('on');
+    }
+    function update(){
+      ticking=false;
+      var vh=window.innerHeight,found=null;
+      SLUGS.forEach(function(s){var el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<=vh*.4)found=s});
+      if(window.scrollY+vh>=document.documentElement.scrollHeight-4)found='contact';
+      if(found!==cur){
+        cur=found;
+        Object.keys(links).forEach(function(k){if(k===cur)links[k].setAttribute('aria-current','true');else links[k].removeAttribute('aria-current')});
+        place();
+      }
+    }
+    function req(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+    window.addEventListener('scroll',req,{passive:true});
+    window.addEventListener('resize',function(){place();req()});
+    window.addEventListener('load',function(){place();req()});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place();req()});
+    update();
+  }
+
+  /* 3. Home Studio Live : les pastilles bougent en vague au clic */
+  var chips=[].slice.call(document.querySelectorAll('.chips li'));
+  chips.forEach(function(li){
+    var txt=li.textContent.trim();li.setAttribute('role','button');li.setAttribute('tabindex','0');li.setAttribute('aria-label',txt);
+    li.textContent='';var i=0;
+    txt.split(' ').forEach(function(word,wi,arr){
+      var w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+      word.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=c;w.appendChild(s)});
+      li.appendChild(w);if(wi<arr.length-1){li.appendChild(document.createTextNode(' '));i++}
+    });
+  });
+  function wave(li){
+    if(reduce)return;
+    var idx=chips.indexOf(li);
+    chips.forEach(function(c,k){
+      c.classList.remove('wave','ripple');void c.offsetWidth;
+      if(c===li)c.classList.add('wave');
+      else{c.style.setProperty('--d',(Math.abs(k-idx)*140)+'ms');c.classList.add('ripple')}
+    });
+    clearTimeout(wave.t);wave.t=setTimeout(function(){chips.forEach(function(c){c.classList.remove('wave','ripple')})},1800);
+  }
+  chips.forEach(function(li){
+    li.addEventListener('click',function(){wave(li)});
+    li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();wave(li)}});
+  });
+})();
 </script>
