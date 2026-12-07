@@ -1615,6 +1615,30 @@ h1, h2, h3, h4, h5, .lead, .brand span, .rn-list a, .cover b, .lb figcaption, .t
 .follow dl{grid-template-columns:8.2rem minmax(0,1fr)!important;gap:.3rem 1rem!important;border-bottom:1px solid rgba(241,231,214,.2)!important}
 .follow dt{white-space:nowrap}
 .follow dd a{justify-self:start;width:max-content}
+/* v12 : sur téléphone, onglets grands sur une seule ligne (qu'on fait glisser) */
+@media (max-width:640px){
+  .hv-menu ul{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start;width:100%;max-width:100vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-inline:.9rem;box-sizing:border-box;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 .9rem,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 .9rem,#000 calc(100% - 2.2rem),transparent)}
+  .hv-menu ul::-webkit-scrollbar{display:none}
+  .hv-menu li{flex:0 0 auto;display:block}
+  .hv-menu li + li{border-left:1.5px solid rgba(255,240,216,.55)}
+  .hv-menu a{width:auto;min-height:2.9rem;font-size:1.08rem!important;padding:.5rem .95rem!important}
+  .top .wrap{flex-wrap:nowrap}
+  .top nav{flex:1 1 auto;min-width:0;width:100%;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:0!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 .6rem,#000 calc(100% - 1.8rem),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 .6rem,#000 calc(100% - 1.8rem),transparent)}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{flex:0 0 auto;white-space:nowrap;font-size:1.08rem!important;padding-inline:.8rem!important}
+}
+
+/* v13 : traits entre les onglets + proportions du haut de l'accueil sur téléphone */
+.top nav a + a::before{content:"";position:absolute;left:-.6rem;top:.62rem;height:1.15rem;width:1px;background:rgba(40,27,19,.3);pointer-events:none}
+@media (max-width:640px){
+  .top nav a + a::before{left:0}
+  :root{--S:clamp(2.5rem,11vw,3rem)}
+  .hv-kicker{font-size:.82rem!important;margin-bottom:1rem}
+  .hv-big{font-size:clamp(2.9rem,13.4vw,3.6rem)!important;line-height:1!important}
+  .hv-by{font-size:1.35rem!important;margin-top:1rem!important}
+  .hv-btn{font-size:1.05rem!important;padding:.9rem 2.2rem!important}
+}
+
 .follow dd{display:grid!important;grid-template-columns:repeat(3,6.6rem);gap:.4rem 0!important}
 @media (max-width:900px){
   .contact-list li,.follow dl{min-height:0}
@@ -2137,6 +2161,7 @@ if(m)new IntersectionObserver(function(e){st.m=e[0].isIntersecting;up()},{thresh
         cur=found;
         Object.keys(links).forEach(function(k){if(k===cur)links[k].setAttribute('aria-current','true');else links[k].removeAttribute('aria-current')});
         place();
+        var al=cur&&links[cur];if(al&&nav.scrollWidth>nav.clientWidth+2){nav.scrollTo({left:al.offsetLeft-(nav.clientWidth-al.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
       }
     }
     function req(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
